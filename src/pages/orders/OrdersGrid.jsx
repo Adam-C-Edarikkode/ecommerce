@@ -2,6 +2,7 @@ import "./Orders.css";
 import { formatMoney } from "../../utilities/money.js";
 import dayjs from "dayjs";
 import {Fragment } from "react";
+import {Link} from 'react-router';
 
 export function OrdersGrid({orders}){
     return(
@@ -56,11 +57,11 @@ export function OrdersGrid({orders}){
                         </div>
 
                         <div className="product-actions">
-                          <a href="/tracking">
+                          <Link to={`/tracking/${order.id}/${orderProduct.productId }`} >
                             <button className="track-package-button button-secondary">
                               Track package
                             </button>
-                          </a>
+                          </Link>
                         </div>
                       </Fragment>
                     );

@@ -2,8 +2,9 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utilities/money";
 import "./CheckoutPage.css";
 import { DeliveryOptions } from "./DeliveryOptions";
+import axios from "axios";
 
-export function OrderSummary({cart,deliveryOptions}) {
+export function OrderSummary({cart,deliveryOptions,loadCart}) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -36,16 +37,32 @@ export function OrderSummary({cart,deliveryOptions}) {
                       Quantity:{" "}
                       <span className="quantity-label">{item.quantity}</span>
                     </span>
-                    <span className="update-quantity-link link-primary">
+                    <span className="update-quantity-link link-primary" 
+                      onClick={async () => {
+                        await axios.put(`/api/cart-items/${item.productId}`, 
+                        {quantity:1}
+                        );
+                        await loadCart();
+                      }
+                        
+                      }
+                    >
                       Update
                     </span>
-                    <span className="delete-quantity-link link-primary">
+                    <span className="delete-quantity-link link-primary" 
+                      onClick={async () => {
+                        await axios.delete(`/api/cart-items/${item.productId}`);
+                        await loadCart();
+                      }
+                        
+                      }
+                    >
                       Delete
                     </span>
                   </div>
                 </div>
                 
-                <DeliveryOptions deliveryOptions={deliveryOptions} item={item}/>
+                <DeliveryOptions deliveryOptions={deliveryOptions} item={item} loadCart={loadCart} />
                 
               </div>
             </div>

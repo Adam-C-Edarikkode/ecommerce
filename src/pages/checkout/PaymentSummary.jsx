@@ -2,6 +2,7 @@ import { formatMoney } from "../../utilities/money"
 import "./CheckoutPage.css";
 
 export function PaymentSummary({paymentSummary}){
+
     return(
     
             <div className="payment-summary">
@@ -38,7 +39,7 @@ export function PaymentSummary({paymentSummary}){
               <div className="payment-summary-row total-row">
                 <div>Order total:</div>
                 <div className="payment-summary-money">
-                  {formatMoney(paymentSummary.shippingCostCents)}
+                  {formatMoney(paymentSummary.totalCostCents)}
                 </div>
               </div>
 

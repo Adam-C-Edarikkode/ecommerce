@@ -7,9 +7,12 @@ import { OrdersGrid } from "./OrdersGrid.jsx";
 export function Orders({ cart }) {
   const [orders, setOrders] = useState([]);
   useEffect(() => {
-    axios.get("/api/orders?expand=products").then((response) => {
+    const fetchOrderData = async () => {
+      const response = await axios.get("/api/orders?expand=products")
       setOrders(response.data);
-    });
+    }
+    fetchOrderData(); 
+    
   }, []);
 
   return (
