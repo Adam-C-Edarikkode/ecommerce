@@ -4,7 +4,7 @@ import "./CheckoutPage.css";
 import { DeliveryOptions } from "./DeliveryOptions";
 import axios from "axios";
 
-export function OrderSummary({cart,deliveryOptions,loadCart}) {
+export function OrderSummary({ cart, deliveryOptions, loadCart }) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -32,38 +32,74 @@ export function OrderSummary({cart,deliveryOptions,loadCart}) {
                   <div className="product-price">
                     {formatMoney(item.product.priceCents)}
                   </div>
-                  <div className="product-quantity">
-                    <span>
+                  <div className="quantity-section">
+                    <span >
                       Quantity:{" "}
-                      <span className="quantity-label">{item.quantity}</span>
+                      {/* <span className="quantity-label">{item.quantity}</span> */}
+                      
                     </span>
-                    <span className="update-quantity-link link-primary" 
+                    <div >
+                        <button
+                          className="minus-icon"
+                          onClick={async () => {
+                            if (item.quantity > 1)
+                              {await axios.put(
+                                `/api/cart-items/${item.productId}`,
+                                {
+                                  quantity: item.quantity - 1,
+                                },
+                              );
+                              await loadCart();
+                            }
+                          }}
+                        >
+                          -
+                        </button>
+
+                        <span className="quantity-display">{item.quantity}</span>
+
+                        <button
+                          className="plus-icon"
+                          onClick={async() => {
+                            await axios.put(`/api/cart-items/${item.productId}`,
+                                {
+                                  quantity: item.quantity + 1,
+                                },
+                              );
+                              await loadCart();
+                          }}
+                        >
+                          +
+                        </button>
+                      </div>
+                    {/* <span
+                      className="update-quantity-link link-primary"
                       onClick={async () => {
-                        await axios.put(`/api/cart-items/${item.productId}`, 
-                        {quantity:1}
-                        );
+                        await axios.put(`/api/cart-items/${item.productId}`, {
+                          quantity: 1,
+                        });
                         await loadCart();
-                      }
-                        
-                      }
+                      }}
                     >
                       Update
-                    </span>
-                    <span className="delete-quantity-link link-primary" 
+                    </span> */}
+                    <span
+                      className="delete-quantity-link link-primary"
                       onClick={async () => {
                         await axios.delete(`/api/cart-items/${item.productId}`);
                         await loadCart();
-                      }
-                        
-                      }
+                      }}
                     >
                       Delete
                     </span>
                   </div>
                 </div>
-                
-                <DeliveryOptions deliveryOptions={deliveryOptions} item={item} loadCart={loadCart} />
-                
+
+                <DeliveryOptions
+                  deliveryOptions={deliveryOptions}
+                  item={item}
+                  loadCart={loadCart}
+                />
               </div>
             </div>
           );

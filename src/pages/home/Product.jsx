@@ -5,9 +5,7 @@ import "./HomePage.css";
 
 export function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
-
-  
-
+    const [added, setAdded] = useState(false);
   return (
     <div className="product-container">
       <div className="product-image-container">
@@ -58,12 +56,12 @@ export function Product({ product, loadCart }) {
           -
         </button>
 
-        <text className="quantity-display">{quantity}</text>
+        <span className="quantity-display">{quantity}</span>
 
         <button
           className="plus-icon"
           onClick={() => {
-             setQuantity(quantity + 1);
+            setQuantity(quantity + 1);
           }}
         >
           +
@@ -72,7 +70,7 @@ export function Product({ product, loadCart }) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div className="added-to-cart" style={{opacity:added?1:0}}>
         <img src="images/icons/checkmark.png" />
         Added
       </div>
@@ -80,11 +78,17 @@ export function Product({ product, loadCart }) {
       <button
         className="add-to-cart-button  button-primary"
         onClick={async () => {
+            
+          
           await axios.post("/api/cart-items", {
             productId: product.id,
-            quantity
+            quantity,
           });
           await loadCart();
+          setAdded(true);
+          setInterval(() => {
+            setAdded(false);
+    }, 2000);
         }}
       >
         Add to Cart

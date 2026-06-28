@@ -145,11 +145,13 @@
 } 
 
 .quantity-section {
+  justify-content: space-between;
   display: flex;
   align-items: center;              /* take full available width */
-  max-width: 850px; 
+  max-width: 130px; 
   padding-left: 25px;
   padding-right: 25px;
+  margin: 10px;
 }
 
 .quantity-display {

@@ -209,3 +209,22 @@
   margin-top: 20px;
   margin-bottom: 19px;
 }
+
+.checkout-page .quantity-section {
+  display: flex;
+  align-items: center;              /* take full available width */
+  max-width: 230px; 
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.checkout-page .plus-icon{
+  margin-left: 10px
+}
+.checkout-page .minus-icon {
+  margin-right: 10px
+}
+
+.delete-quantity-link{
+  color: brown;
+}

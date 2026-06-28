@@ -1,7 +1,12 @@
 import { formatMoney } from "../../utilities/money"
 import "./CheckoutPage.css";
+import axios from 'axios'
+import {useNavigate} from 'react-router'
 
-export function PaymentSummary({paymentSummary}){
+
+export function PaymentSummary({paymentSummary ,loadCart}){
+
+    const navigate = useNavigate();
 
     return(
     
@@ -43,7 +48,13 @@ export function PaymentSummary({paymentSummary}){
                 </div>
               </div>
 
-              <button className="place-order-button button-primary">
+              <button className="place-order-button button-primary"
+               onClick={async () => {
+                await axios.post('/api/orders');
+                await loadCart();
+                navigate('/orders');
+               }}
+              >
                 Place your order
               </button>
             </div>
