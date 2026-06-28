@@ -4,11 +4,13 @@ import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import axios from "axios";
 vi.mock("axios");
-
 let product;
 let loadCart = vi.fn();
 
-beforeEach(() => {
+
+
+describe("Product component", () => {
+    beforeEach(() => {
   product = {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
@@ -23,7 +25,6 @@ beforeEach(() => {
   loadCart = vi.fn();
 });
 
-describe("Product component", () => {
   it("displays the product details correctly", () => {
     render(<Product product={product} loadCart={loadCart} />);
     expect(
