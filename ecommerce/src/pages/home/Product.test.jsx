@@ -6,29 +6,26 @@ import axios from "axios";
 vi.mock("axios");
 let product;
 let loadCart = vi.fn();
-let  user = userEvent.setup();
-
-
+let user = userEvent.setup();
 
 describe("Product component", () => {
-    beforeEach(() => {
-  product = {
-    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-    rating: {
-      stars: 4.5,
-      count: 87,
-    },
-    priceCents: 1090,
-    keywords: ["socks", "sports", "apparel"],
-  };
-  loadCart = vi.fn();
-  user = userEvent.setup();
-});
+  beforeEach(() => {
+    product = {
+      id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+      name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+      rating: {
+        stars: 4.5,
+        count: 87,
+      },
+      priceCents: 1090,
+      keywords: ["socks", "sports", "apparel"],
+    };
+    loadCart = vi.fn();
+    user = userEvent.setup();
+  });
 
-  
-it("displays the product details correctly", () => {
+  it("displays the product details correctly", () => {
     render(<Product product={product} loadCart={loadCart} />);
     expect(
       screen.getByText("Black and Gray Athletic Cotton Socks - 6 Pairs"),
@@ -48,30 +45,26 @@ it("displays the product details correctly", () => {
 
   it("test add to cart button", async () => {
     render(<Product product={product} loadCart={loadCart} />);
-    
+
     const addToCartButton = screen.getByTestId("add-to-cart-button");
-    
+
     await user.click(addToCartButton);
     expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
       productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
       quantity: 1,
     });
     expect(loadCart).toHaveBeenCalled();
-    
-    
   });
 
-  it("test quantity selector",async ()=>{
+  it("test quantity selector", async () => {
     render(<Product product={product} loadCart={loadCart} />);
-    const plus = screen.getByTestId('plus-icon');
+    const plus = screen.getByTestId("plus-icon");
     const quantity = screen.getByTestId("quantity-selector");
-    const minus = screen.getByTestId('minus-icon');
+    const minus = screen.getByTestId("minus-icon");
     expect(quantity).toHaveTextContent(1);
     await user.click(plus);
     expect(quantity).toHaveTextContent(2);
     await user.click(minus);
     expect(quantity).toHaveTextContent(1);
-  })
-
-  
+  });
 });

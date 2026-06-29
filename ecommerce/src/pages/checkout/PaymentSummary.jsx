@@ -49,6 +49,7 @@ export function PaymentSummary({paymentSummary ,loadCart}){
               </div>
 
               <button className="place-order-button button-primary"
+              data-testid = "place-order-button"
                onClick={async () => {
                 await axios.post('/api/orders');
                 await loadCart();
