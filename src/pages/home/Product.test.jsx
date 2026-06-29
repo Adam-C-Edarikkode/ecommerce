@@ -6,6 +6,7 @@ import axios from "axios";
 vi.mock("axios");
 let product;
 let loadCart = vi.fn();
+let  user = userEvent.setup();
 
 
 
@@ -23,9 +24,11 @@ describe("Product component", () => {
     keywords: ["socks", "sports", "apparel"],
   };
   loadCart = vi.fn();
+  user = userEvent.setup();
 });
 
-  it("displays the product details correctly", () => {
+  
+it("displays the product details correctly", () => {
     render(<Product product={product} loadCart={loadCart} />);
     expect(
       screen.getByText("Black and Gray Athletic Cotton Socks - 6 Pairs"),
@@ -40,17 +43,35 @@ describe("Product component", () => {
       "images/ratings/rating-45.png",
     );
     expect(screen.getByText("87")).toBeInTheDocument();
+    expect(screen.getByTestId("quantity-selector")).toHaveTextContent(1);
   });
 
-  it("adds a product to the cart", async () => {
+  it("test add to cart button", async () => {
     render(<Product product={product} loadCart={loadCart} />);
-    const user = userEvent.setup();
+    
     const addToCartButton = screen.getByTestId("add-to-cart-button");
+    
     await user.click(addToCartButton);
     expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
       productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
       quantity: 1,
     });
     expect(loadCart).toHaveBeenCalled();
+    
+    
   });
+
+  it("test quantity selector",async ()=>{
+    render(<Product product={product} loadCart={loadCart} />);
+    const plus = screen.getByTestId('plus-icon');
+    const quantity = screen.getByTestId("quantity-selector");
+    const minus = screen.getByTestId('minus-icon');
+    expect(quantity).toHaveTextContent(1);
+    await user.click(plus);
+    expect(quantity).toHaveTextContent(2);
+    await user.click(minus);
+    expect(quantity).toHaveTextContent(1);
+  })
+
+  
 });

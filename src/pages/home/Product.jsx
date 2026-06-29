@@ -54,6 +54,7 @@ export function Product({ product, loadCart }) {
       <div className="quantity-section">
         <button
           className="minus-icon"
+          data-testid='minus-icon'
           onClick={() => {
             if (quantity > 1) setQuantity(quantity - 1);
           }}
@@ -61,10 +62,11 @@ export function Product({ product, loadCart }) {
           -
         </button>
 
-        <span className="quantity-display">{quantity}</span>
+        <span className="quantity-display" data-testid="quantity-selector">{quantity}</span>
 
         <button
           className="plus-icon"
+          data-testid='plus-icon'
           onClick={() => {
             setQuantity(quantity + 1);
           }}
@@ -73,7 +75,7 @@ export function Product({ product, loadCart }) {
         </button>
       </div>
 
-      <div className="product-spacer"></div>
+      <div className="product-spacer" ></div>
 
       <div className="added-to-cart" style={{opacity:added?1:0}}>
         <img src="images/icons/checkmark.png" />
